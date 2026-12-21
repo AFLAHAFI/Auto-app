@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151515">
+<title>Auto Koottam · driver-owned auto booking</title>
+<meta name="description" content="Auto Koottam is a driver-owned auto-rickshaw booking app for Kerala towns. Fair govt meter fare, 0% commission, stand queue, Malayalam voice booking.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Home">
+    <img src="assets/icon.svg" alt="" width="40" height="40">
+    <span><b class="app-name">Auto Koottam</b><small>Driver-owned auto booking</small></span>
+  </a>
+  <nav class="nav" aria-label="Screens">
+    <a href="#passenger" data-route="passenger">Passenger</a>
+    <a href="#driver" data-route="driver">Driver</a>
+    <a href="#committee" data-route="committee">Committee</a>
+    <a href="#demo" data-route="demo" class="nav-demo">Presenter view</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="view">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="tag">Made for Kerala auto stands</p>
+      <h1>Every rupee of the fare goes to the <span>driver</span>.</h1>
+      <p class="lead"><span class="app-name">Auto Koottam</span> is a booking app owned by the auto stand. Fair govt meter fare before you ride, no surge, 0% commission, and the first auto in the queue gets your ride.</p>
+      <div class="hero-cta">
+        <a class="btn yb big" href="#passenger">Book an auto</a>
+        <a class="btn gb big" href="#demo">Presenter view</a>
+      </div>
+      <ul class="facts">
+        <li><b>0%</b><span>commission</span></li>
+        <li><b>₹30</b><span>min fare, 1.5 km</span></li>
+        <li><b>20s</b><span>then next in queue</span></li>
+      </ul>
+    </div>
+    <div class="hero-3d">
+      <canvas id="heroCanvas" aria-label="3D auto-rickshaw you can drag to turn"></canvas>
+      <p class="hint">Drag to turn the auto</p>
+    </div>
+  </div>
+  <div class="roles">
+    <a class="role" href="#passenger"><h3>Passenger</h3><p>Real map, your location, upfront fare, Malayalam voice booking, live auto, SOS.</p></a>
+    <a class="role" href="#driver"><h3>Driver</h3><p>Duty switch, stand queue number, 20-second ride request, full fare to you.</p></a>
+    <a class="role" href="#committee"><h3>Stand committee</h3><p>Approve drivers, handle complaints, vote on fee, emergency fund.</p></a>
+  </div>
+  <p class="foot">Prototype by Aflah, AKM HSS Kottoor. Drivers, ride times and the fund are sample data. Open Passenger and Driver in two browser tabs to see them talk to each other.</p>
+</section>
+
+<!-- PASSENGER -->
+<section id="passenger" class="view" hidden>
+  <div class="screen" data-screen="passenger">
+    <div class="scr-head"><b class="app-name">Auto Koottam</b><span>Passenger</span></div>
+    <div class="mapwrap"><div id="pMap" class="map"></div>
+      <div class="map-tools">
+        <button class="btn sm gb" id="locBtn">Use my location</button>
+        <button class="btn sm gb" id="tapMode" aria-pressed="false">Tap map: drop</button>
+      </div>
+    </div>
+    <div class="sheet" id="pSheet"></div>
+  </div>
+</section>
+
+<!-- DRIVER -->
+<section id="driver" class="view" hidden>
+  <div class="screen" data-screen="driver">
+    <div class="scr-head"><b>Driver</b><span>ഡ്രൈവർ ആപ്പ്</span></div>
+    <div class="sheet" id="dSheet"></div>
+  </div>
+</section>
+
+<!-- COMMITTEE -->
+<section id="committee" class="view" hidden>
+  <div class="screen" data-screen="committee">
+    <div class="scr-head"><b>Stand committee</b><span>Angadipuram</span></div>
+    <div class="sheet" id="cSheet"></div>
+  </div>
+</section>
+
+<!-- PRESENTER (all three) -->
+<section id="demo" class="view" hidden>
+  <div class="demo-bar">
+    <p>Presenter view: passenger, driver and committee live together. Book on the left, accept in the middle.</p>
+    <button class="btn sm kb" id="resetBtn">Reset demo</button>
+  </div>
+  <div class="demo-grid" id="demoGrid"></div>
+</section>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-card"><h3 id="mTitle"></h3><div id="mBody"></div><button class="btn yb wide" id="mClose">OK</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

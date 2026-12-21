@@ -1,0 +1,9 @@
+{
+  "name": "Auto Koottam",
+  "short_name": "Auto Koottam",
+  "start_url": "/#passenger",
+  "display": "standalone",
+  "background_color": "#151515",
+  "theme_color": "#151515",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
